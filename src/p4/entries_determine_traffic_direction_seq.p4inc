@@ -1,0 +1,15 @@
+// Generated for BMv2/PSA parity-mode testing with smallFlows.pcap.
+// SEQ direction: 192.168.3.131 -> 65.54.95.68
+// ACK direction: 65.54.95.68 -> 192.168.3.131
+// Mininet Experiment A:
+//   h1 (10.0.0.1) -> h3 (10.0.0.3): SEQ
+//   h3 (10.0.0.3) -> h1 (10.0.0.1): ACK
+//   h2 (10.0.0.2) -> h3 (10.0.0.3): SEQ
+//   h3 (10.0.0.3) -> h2 (10.0.0.2): ACK
+( 32w0x0a000001 &&& 32w0xffffffff, 32w0x0a000003 &&& 32w0xffffffff, _, _ ): set_seq_match_seq_direction();
+( 32w0x0a000003 &&& 32w0xffffffff, 32w0x0a000001 &&& 32w0xffffffff, _, _ ): set_seq_match_ack_direction();
+( 32w0x0a000002 &&& 32w0xffffffff, 32w0x0a000003 &&& 32w0xffffffff, _, _ ): set_seq_match_seq_direction();
+( 32w0x0a000003 &&& 32w0xffffffff, 32w0x0a000002 &&& 32w0xffffffff, _, _ ): set_seq_match_ack_direction();
+
+( 32w0xc0a80383 &&& 32w0xffffffff, 32w0x41365f44 &&& 32w0xffffffff, _, _ ): set_seq_match_seq_direction();
+( 32w0x41365f44 &&& 32w0xffffffff, 32w0xc0a80383 &&& 32w0xffffffff, _, _ ): set_seq_match_ack_direction();

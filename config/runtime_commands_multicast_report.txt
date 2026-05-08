@@ -1,0 +1,29 @@
+# BMv2 PSA runtime commands for Experiment A (Mininet + iperf).
+#
+# Current `p4rtt_bmv2_psa.p4` uses mostly `const entries` tables, so there are
+# no mandatory dynamic rule inserts for the core PT/RT pipeline.
+# Keep this file as the canonical place for any runtime overrides you add later.
+#
+# Example usage:
+#   cat experiments/config/bmv2_runtime_commands.txt | psa_switch_CLI --thrift-port 9090
+#
+# If you add runtime-populated forwarding/ACL tables in the BMv2 branch, put
+# them below in deterministic order.
+
+# Multicast fork groups for BMv2 PSA packet-fork architecture:
+#   104..106 => {normal host port, report port 4} for RTT report side-work
+#
+# Node handles are allocated incrementally by BMv2 for a fresh switch instance.
+# We build them deterministically in this file and associate immediately.
+
+mc_mgrp_create 104
+mc_node_create 4 1 4
+mc_node_associate 104 0
+
+mc_mgrp_create 105
+mc_node_create 5 2 4
+mc_node_associate 105 1
+
+mc_mgrp_create 106
+mc_node_create 6 3 4
+mc_node_associate 106 2

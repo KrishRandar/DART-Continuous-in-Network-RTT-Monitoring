@@ -1,0 +1,9 @@
+// Interception / BGP lab addressing (matches bgpattack.pcap: 11.0.1.1 <-> 13.0.1.1).
+//   h1 (11.0.1.1) -> h3 (13.0.1.1): SEQ
+//   h3 (13.0.1.1) -> h1 (11.0.1.1): ACK
+//   h2 (11.0.1.2) -> h3 (13.0.1.1): SEQ
+//   h3 (13.0.1.1) -> h2 (11.0.1.2): ACK
+( 32w0x0b000101 &&& 32w0xffffffff, 32w0x0d000101 &&& 32w0xffffffff, _, _ ): set_seq_match_seq_direction();
+( 32w0x0d000101 &&& 32w0xffffffff, 32w0x0b000101 &&& 32w0xffffffff, _, _ ): set_seq_match_ack_direction();
+( 32w0x0b000102 &&& 32w0xffffffff, 32w0x0d000101 &&& 32w0xffffffff, _, _ ): set_seq_match_seq_direction();
+( 32w0x0d000101 &&& 32w0xffffffff, 32w0x0b000102 &&& 32w0xffffffff, _, _ ): set_seq_match_ack_direction();
